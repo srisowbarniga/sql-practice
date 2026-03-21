@@ -1,0 +1,13 @@
+BASIC SYNTAX ORDER 
+SELECT column_name
+FROM table_name
+WHERE condition
+GROUP BY column_name
+HAVING condition;
+
+EXAMPLE 
+SELECT department, AVG(age) AS avg_age
+FROM students
+WHERE age > 18
+GROUP BY department
+HAVING AVG(age) > 20;
