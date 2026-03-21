@@ -1,0 +1,28 @@
+DDL (Data Definition Language)
+👉 Used to define or change database structure
+🔑 Commands:
+CREATE
+ALTER
+DROP
+TRUNCATE
+  
+DML (Data Manipulation Language)
+👉 Used to manipulate data inside tables
+🔑 Commands:
+INSERT
+UPDATE
+DELETE
+SELECT
+  
+TCL (Transaction Control Language)
+👉 Used to manage transactions
+🔑 Commands:
+COMMIT
+ROLLBACK
+SAVEPOINT
+  
+️ DCL (Data Control Language)
+👉 Used to control access/permissions
+🔑 Commands:
+GRANT
+REVOKE
