@@ -1,0 +1,46 @@
+
+
+-- Create Database
+CREATE DATABASE StudentDB;
+
+-- Use Database
+USE StudentDB;
+
+-- Create Table
+CREATE TABLE Student (
+    StudentID INT PRIMARY KEY,
+    Name VARCHAR(50),
+    Department VARCHAR(30),
+    Age INT,
+    Marks INT
+);
+
+-- Insert Data
+INSERT INTO Student VALUES
+(101, 'Anu', 'ECE', 19, 89),
+(102, 'Rahul', 'CSE', 20, 95),
+(103, 'Priya', 'IT', 19, 78),
+(104, 'Arun', 'ECE', 21, 92),
+(105, 'Divya', 'EEE', 20, 85);
+
+-- Display All Records
+SELECT * FROM Student;
+
+-- Display Student Names
+SELECT Name FROM Student;
+
+-- Students with Marks Greater Than 85
+SELECT * FROM Student
+WHERE Marks > 85;
+
+-- Students from ECE Department
+SELECT * FROM Student
+WHERE Department = 'ECE';
+
+-- Sort by Marks (Highest First)
+SELECT * FROM Student
+ORDER BY Marks DESC;
+
+-- Display Unique Departments
+SELECT DISTINCT Department
+FROM Student;
