@@ -1,0 +1,5 @@
+to find students nmes starts with a and mark is greater than 80
+SELECT *
+FROM Student
+WHERE name LIKE 'A%'
+AND marks > 80;
