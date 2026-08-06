@@ -1,0 +1,104 @@
+-- Create Student Table
+CREATE TABLE Student (
+    id INT PRIMARY KEY,
+    name VARCHAR(50),
+    department VARCHAR(30),
+    marks INT
+);
+
+-- Insert Sample Data
+INSERT INTO Student VALUES
+(101, 'Anu', 'ECE', 89),
+(102, 'Rahul', 'CSE', 95),
+(103, 'Priya', 'IT', 78),
+(104, 'Arun', 'ECE', 92),
+(105, 'Divya', 'EEE', 85);
+
+-- ==========================================
+-- Aggregate Functions
+-- ==========================================
+
+-- Count Total Students
+SELECT COUNT(*) AS Total_Students
+FROM Student;
+
+-- Count ECE Students
+SELECT COUNT(*) AS ECE_Students
+FROM Student
+WHERE department = 'ECE';
+
+-- Total Marks
+SELECT SUM(marks) AS Total_Marks
+FROM Student;
+
+-- Average Marks
+SELECT AVG(marks) AS Average_Marks
+FROM Student;
+
+-- Highest Marks
+SELECT MAX(marks) AS Highest_Marks
+FROM Student;
+
+-- Lowest Marks
+SELECT MIN(marks) AS Lowest_Marks
+FROM Student;
+
+-- ==========================================
+-- GROUP BY
+-- ==========================================
+
+-- Count Students in Each Department
+SELECT department,
+COUNT(*) AS Student_Count
+FROM Student
+GROUP BY department;
+
+-- Average Marks of Each Department
+SELECT department,
+AVG(marks) AS Average_Marks
+FROM Student
+GROUP BY department;
+
+-- Highest Marks in Each Department
+SELECT department,
+MAX(marks) AS Highest_Marks
+FROM Student
+GROUP BY department;
+
+-- Lowest Marks in Each Department
+SELECT department,
+MIN(marks) AS Lowest_Marks
+FROM Student
+GROUP BY department;
+
+-- Total Marks of Each Department
+SELECT department,
+SUM(marks) AS Total_Marks
+FROM Student
+GROUP BY department;
+
+-- ==========================================
+-- Practice Queries
+-- ==========================================
+
+-- Students with Marks Greater than Average
+SELECT *
+FROM Student
+WHERE marks >
+(
+    SELECT AVG(marks)
+    FROM Student
+);
+
+-- Departments Having More Than One Student
+SELECT department,
+COUNT(*) AS Total_Students
+FROM Student
+GROUP BY department;
+
+-- Departments Ordered by Average Marks
+SELECT department,
+AVG(marks) AS Average_Marks
+FROM Student
+GROUP BY department
+ORDER BY Average_Marks DESC;
