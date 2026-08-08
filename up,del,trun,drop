@@ -1,0 +1,143 @@
+Create Student Table
+CREATE TABLE Student (
+    id INT PRIMARY KEY,
+    name VARCHAR(50),
+    department VARCHAR(30),
+    marks INT
+);
+
+-- Insert Sample Data
+INSERT INTO Student VALUES
+(101, 'Anu', 'ECE', 89),
+(102, 'Rahul', 'CSE', 95),
+(103, 'Priya', 'IT', 78),
+(104, 'Arun', 'ECE', 92),
+(105, 'Divya', 'EEE', 85);
+
+-- ==========================================
+-- 1. UPDATE
+-- ==========================================
+
+-- Update Anu's marks
+UPDATE Student
+SET marks = 93
+WHERE id = 101;
+
+-- Update department and marks
+UPDATE Student
+SET department = 'CSE',
+    marks = 96
+WHERE id = 101;
+
+-- Check updated record
+SELECT *
+FROM Student
+WHERE id = 101;
+
+
+-- ==========================================
+-- 2. DELETE
+-- ==========================================
+
+-- Delete one student
+DELETE FROM Student
+WHERE id = 105;
+
+-- Check remaining students
+SELECT *
+FROM Student;
+
+
+-- ==========================================
+-- 3. ALTER TABLE - ADD COLUMN
+-- ==========================================
+
+-- Add email column
+ALTER TABLE Student
+ADD email VARCHAR(100);
+
+-- Check table
+SELECT *
+FROM Student;
+
+
+-- ==========================================
+-- 4. ALTER TABLE - RENAME COLUMN
+-- ==========================================
+
+-- Rename email to student_email
+ALTER TABLE Student
+RENAME COLUMN email TO student_email;
+
+
+-- ==========================================
+-- 5. ALTER TABLE - DROP COLUMN
+-- ==========================================
+
+-- Remove student_email column
+ALTER TABLE Student
+DROP COLUMN student_email;
+
+
+-- ==========================================
+-- 6. ALTER TABLE - MODIFY COLUMN
+-- ==========================================
+
+-- MySQL
+ALTER TABLE Student
+MODIFY name VARCHAR(100);
+
+-- PostgreSQL equivalent:
+-- ALTER TABLE Student
+-- ALTER COLUMN name TYPE VARCHAR(100);
+
+
+-- ==========================================
+-- 7. TRUNCATE
+-- ==========================================
+
+-- Create temporary table for practice
+CREATE TABLE TestStudent (
+    id INT PRIMARY KEY,
+    name VARCHAR(50)
+);
+
+-- Insert records
+INSERT INTO TestStudent VALUES
+(1, 'Arun'),
+(2, 'Priya'),
+(3, 'Rahul');
+
+-- Check records
+SELECT *
+FROM TestStudent;
+
+-- Remove ALL records
+TRUNCATE TABLE TestStudent;
+
+-- Table still exists
+SELECT *
+FROM TestStudent;
+
+
+-- ==========================================
+-- 8. DROP
+-- ==========================================
+
+-- Create temporary table
+CREATE TABLE TempStudent (
+    id INT,
+    name VARCHAR(50)
+);
+
+-- Insert records
+INSERT INTO TempStudent VALUES
+(1, 'Anu'),
+(2, 'Divya');
+
+-- Remove the entire table
+DROP TABLE TempStudent;
+
+
+
+
