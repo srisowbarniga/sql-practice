@@ -1,0 +1,231 @@
+
+
+-- ==========================================
+-- 1. DEPARTMENT TABLE
+
+
+CREATE TABLE Department (
+    dept_id INT PRIMARY KEY,
+    dept_name VARCHAR(50) NOT NULL UNIQUE
+);
+
+
+-- Insert Department Data
+INSERT INTO Department VALUES
+(1, 'ECE'),
+(2, 'CSE'),
+(3, 'IT'),
+(4, 'EEE');
+
+
+-- Check Department Table
+SELECT *
+FROM Department;
+
+
+-- ==========================================
+-- 2. STUDENT TABLE
+-- ==========================================
+
+CREATE TABLE Student (
+    student_id INT PRIMARY KEY,
+    student_name VARCHAR(50) NOT NULL,
+    email VARCHAR(100) UNIQUE,
+    marks INT CHECK (marks >= 0 AND marks <= 100),
+    city VARCHAR(30) DEFAULT 'Chennai',
+    dept_id INT,
+
+    FOREIGN KEY (dept_id)
+    REFERENCES Department(dept_id)
+);
+
+
+-- ==========================================
+-- 3. INSERT VALID DATA
+-- ==========================================
+
+INSERT INTO Student
+(student_id, student_name, email, marks, city, dept_id)
+VALUES
+(101, 'Anu', 'anu@gmail.com', 89, 'Chennai', 1);
+
+INSERT INTO Student
+(student_id, student_name, email, marks, city, dept_id)
+VALUES
+(102, 'Rahul', 'rahul@gmail.com', 95, 'Coimbatore', 2);
+
+INSERT INTO Student
+(student_id, student_name, email, marks, city, dept_id)
+VALUES
+(103, 'Priya', 'priya@gmail.com', 78, 'Madurai', 3);
+
+INSERT INTO Student
+(student_id, student_name, email, marks, city, dept_id)
+VALUES
+(104, 'Arun', 'arun@gmail.com', 92, 'Chennai', 1);
+
+
+-- Check Student Table
+SELECT *
+FROM Student;
+
+
+-- ==========================================
+-- 4. PRIMARY KEY
+-- ==========================================
+
+-- Duplicate Primary Key
+-- This will give an error
+
+-- INSERT INTO Student
+-- VALUES
+-- (101, 'Divya', 'divya@gmail.com', 85, 'Salem', 4);
+
+
+-- NULL Primary Key
+-- This will also give an error
+
+-- INSERT INTO Student
+-- VALUES
+-- (NULL, 'Divya', 'divya@gmail.com', 85, 'Salem', 4);
+
+
+-- ==========================================
+-- 5. NOT NULL
+-- ==========================================
+
+-- student_name cannot be NULL
+
+-- This will give an error:
+
+-- INSERT INTO Student
+-- (student_id, email, marks, dept_id)
+-- VALUES
+-- (105, 'divya@gmail.com', 85, 4);
+
+
+-- ==========================================
+-- 6. UNIQUE
+-- ==========================================
+
+-- Duplicate email is not allowed
+
+-- This will give an error:
+
+-- INSERT INTO Student
+-- (student_id, student_name, email, marks, city, dept_id)
+-- VALUES
+-- (105, 'Divya', 'anu@gmail.com', 85, 'Salem', 4);
+
+
+-- ==========================================
+-- 7. DEFAULT
+-- ==========================================
+
+-- City is not provided.
+-- Default value 'Chennai' will be inserted.
+
+INSERT INTO Student
+(student_id, student_name, email, marks, dept_id)
+VALUES
+(105, 'Divya', 'divya@gmail.com', 85, 4);
+
+
+-- Check default city
+SELECT *
+FROM Student
+WHERE student_id = 105;
+
+
+-- ==========================================
+-- 8. CHECK
+-- ==========================================
+
+-- Marks must be between 0 and 100.
+
+-- This will give an error:
+
+-- INSERT INTO Student
+-- (student_id, student_name, email, marks, city, dept_id)
+-- VALUES
+-- (106, 'Karthik', 'karthik@gmail.com', 150, 'Salem', 2);
+
+
+-- Negative marks will also give an error:
+
+-- INSERT INTO Student
+-- (student_id, student_name, email, marks, city, dept_id)
+-- VALUES
+-- (107, 'Siva', 'siva@gmail.com', -10, 'Salem', 2);
+
+
+-- ==========================================
+-- 9. FOREIGN KEY
+-- ==========================================
+
+-- Valid department ID
+INSERT INTO Student
+(student_id, student_name, email, marks, city, dept_id)
+VALUES
+(108, 'Kavi', 'kavi@gmail.com', 88, 'Trichy', 2);
+
+
+-- Invalid department ID
+-- Department 99 does not exist.
+-- This will give an error.
+
+-- INSERT INTO Student
+-- (student_id, student_name, email, marks, city, dept_id)
+-- VALUES
+-- (109, 'Ravi', 'ravi@gmail.com', 80, 'Salem', 99);
+
+
+-- ==========================================
+-- 10. VIEW STUDENTS WITH DEPARTMENT
+-- ==========================================
+
+SELECT
+    s.student_id,
+    s.student_name,
+    s.marks,
+    s.city,
+    d.dept_name
+FROM Student s
+INNER JOIN Department d
+ON s.dept_id = d.dept_id;
+
+
+-- ==========================================
+-- 11. COUNT STUDENTS BY DEPARTMENT
+-- ==========================================
+
+SELECT
+    d.dept_name,
+    COUNT(s.student_id) AS Student_Count
+FROM Department d
+LEFT JOIN Student s
+ON d.dept_id = s.dept_id
+GROUP BY d.dept_name;
+
+
+-- ==========================================
+-- 12. FINAL TABLE CHECK
+-- ==========================================
+
+SELECT *
+FROM Department;
+
+SELECT *
+FROM Student;
+
+
+-- ==========================================
+-- QUICK REVISION
+-- ==========================================
+
+-- PRIMARY KEY → Uniquely identifies each row
+-- NOT NULL    → Value must be provided
+-- UNIQUE      → Duplicate values not allowed
+-- DEFAULT     → Automatically provides a value
+-- CHECK       → Enforces a condition
+-- FOREIGN KEY → Connects two tables
