@@ -1,0 +1,235 @@
+-- ==========================================
+-- SQL JOIN PRACTICE
+-- Day 8 - Day 10
+-- INNER JOIN
+-- LEFT JOIN
+-- RIGHT JOIN
+-- SELF JOIN
+-- CROSS JOIN
+-- ==========================================
+
+
+-- ==========================================
+-- 1. CREATE TABLES
+-- ==========================================
+
+CREATE TABLE Department (
+    dept_id INT PRIMARY KEY,
+    dept_name VARCHAR(50)
+);
+
+CREATE TABLE Student (
+    student_id INT PRIMARY KEY,
+    student_name VARCHAR(50),
+    marks INT,
+    dept_id INT
+);
+
+
+-- ==========================================
+-- 2. INSERT DATA
+-- ==========================================
+
+INSERT INTO Department VALUES
+(1, 'ECE'),
+(2, 'CSE'),
+(3, 'IT'),
+(4, 'EEE'),
+(5, 'MECH');
+
+INSERT INTO Student VALUES
+(101, 'Anu', 89, 1),
+(102, 'Rahul', 95, 2),
+(103, 'Priya', 78, 3),
+(104, 'Arun', 92, 1),
+(105, 'Divya', 85, 4);
+
+
+-- ==========================================
+-- DAY 8 - INNER JOIN
+-- ==========================================
+
+-- 1. Student name and department name
+
+SELECT
+    s.student_name,
+    d.dept_name
+FROM Student s
+INNER JOIN Department d
+ON s.dept_id = d.dept_id;
+
+
+-- 2. Student name, marks and department
+
+SELECT
+    s.student_name,
+    s.marks,
+    d.dept_name
+FROM Student s
+INNER JOIN Department d
+ON s.dept_id = d.dept_id;
+
+
+-- 3. Students from ECE
+
+SELECT
+    s.student_name,
+    s.marks,
+    d.dept_name
+FROM Student s
+INNER JOIN Department d
+ON s.dept_id = d.dept_id
+WHERE d.dept_name = 'ECE';
+
+
+-- 4. Students scoring above 85
+
+SELECT
+    s.student_name,
+    s.marks,
+    d.dept_name
+FROM Student s
+INNER JOIN Department d
+ON s.dept_id = d.dept_id
+WHERE s.marks > 85;
+
+
+-- 5. Students ordered by marks
+
+SELECT
+    s.student_name,
+    s.marks,
+    d.dept_name
+FROM Student s
+INNER JOIN Department d
+ON s.dept_id = d.dept_id
+ORDER BY s.marks DESC;
+
+
+-- ==========================================
+-- DAY 9 - LEFT JOIN
+-- ==========================================
+
+-- 6. Display all departments and students
+
+SELECT
+    d.dept_name,
+    s.student_name
+FROM Department d
+LEFT JOIN Student s
+ON d.dept_id = s.dept_id;
+
+
+-- 7. Find departments with no students
+
+SELECT
+    d.dept_name
+FROM Department d
+LEFT JOIN Student s
+ON d.dept_id = s.dept_id
+WHERE s.student_id IS NULL;
+
+
+-- 8. Count students in every department
+
+SELECT
+    d.dept_name,
+    COUNT(s.student_id) AS student_count
+FROM Department d
+LEFT JOIN Student s
+ON d.dept_id = s.dept_id
+GROUP BY d.dept_name;
+
+
+-- 9. Average marks in each department
+
+SELECT
+    d.dept_name,
+    AVG(s.marks) AS average_marks
+FROM Department d
+LEFT JOIN Student s
+ON d.dept_id = s.dept_id
+GROUP BY d.dept_name;
+
+
+-- 10. Highest marks in each department
+
+SELECT
+    d.dept_name,
+    MAX(s.marks) AS highest_marks
+FROM Department d
+LEFT JOIN Student s
+ON d.dept_id = s.dept_id
+GROUP BY d.dept_name;
+
+
+-- ==========================================
+-- DAY 9 - RIGHT JOIN
+-- ==========================================
+
+-- 11. Display all students and their departments
+
+SELECT
+    d.dept_name,
+    s.student_name
+FROM Department d
+RIGHT JOIN Student s
+ON d.dept_id = s.dept_id;
+
+
+-- ==========================================
+-- DAY 10 - SELF JOIN
+-- ==========================================
+
+CREATE TABLE Employee (
+    emp_id INT PRIMARY KEY,
+    emp_name VARCHAR(50),
+    manager_id INT
+);
+
+INSERT INTO Employee VALUES
+(1, 'Arun', NULL),
+(2, 'Priya', 1),
+(3, 'Rahul', 1),
+(4, 'Anu', 2);
+
+
+-- 12. Display Employee and Manager
+
+SELECT
+    e.emp_name AS Employee,
+    m.emp_name AS Manager
+FROM Employee e
+LEFT JOIN Employee m
+ON e.manager_id = m.emp_id;
+
+
+-- ==========================================
+-- DAY 10 - CROSS JOIN
+-- ==========================================
+
+CREATE TABLE Color (
+    color_name VARCHAR(20)
+);
+
+CREATE TABLE Size (
+    size_name VARCHAR(10)
+);
+
+INSERT INTO Color VALUES
+('Red'),
+('Blue');
+
+INSERT INTO Size VALUES
+('S'),
+('M'),
+('L');
+
+
+-- 13. Generate all color-size combinations
+
+SELECT
+    c.color_name,
+    s.size_name
+FROM Color c
+CROSS JOIN Size s;
